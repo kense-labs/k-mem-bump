@@ -1,0 +1,8 @@
+{
+  "scope": "线性指针分配器，单调推进对齐偏移并支持按高水位快速重置，拒绝溢出与非对齐请求。",
+  "domain": "容量 32、当前游标 0..24、对齐 1/2/4/8、大小 0/4/8/16 共 64 组推进校验。",
+  "mutant": [
+    "    if aligned > b.cap || size > b.cap - aligned {",
+    "    if aligned >= b.cap || size > b.cap - aligned {"
+  ]
+}
