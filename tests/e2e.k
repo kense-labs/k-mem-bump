@@ -15,5 +15,7 @@ fn main() {
 
     mem_bump::reset_bump(b);
     assert(b.offset == 0 && b.high_water == 32 && b.resets == 1);
+    let e1 = mem_bump::bump_offset(b, 0, 4);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
