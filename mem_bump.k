@@ -1,7 +1,7 @@
 namespace mem_bump;
 
 import std;
-import .internal.core;
+import .internal.mem_bump_core;
 
 struct BumpAllocator {
     cap:        i64 = 64,
@@ -27,7 +27,7 @@ fn bump_offset(b: BumpAllocator&, size: i64, align: i64) -> BumpSlice {
     if b.cap <= 0 || b.offset < 0 || b.offset > b.cap || size <= 0 || align <= 0 || (align & (align - 1)) != 0 {
         return BumpSlice { ok: false, rc: 1, .. };
     }
-    let aligned = core::round_up(b.offset, align);
+    let aligned = mem_bump_core::round_up(b.offset, align);
     if aligned > b.cap || size > b.cap - aligned {
         return BumpSlice { ok: false, rc: 2, .. };
     }

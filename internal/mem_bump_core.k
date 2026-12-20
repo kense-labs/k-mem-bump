@@ -1,4 +1,4 @@
-namespace core;
+namespace mem_bump_core;
 
 import std;
 
