@@ -17,13 +17,13 @@ struct BumpSlice {
     end:   i64  = 0,
 }
 
-fn bump_diagnostic(rc: i64) -> const u8[:] {
+inline fn bump_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid bump size or alignment"; }
     return "bump allocator out of space";
 }
 
-fn bump_offset(b: BumpAllocator&, size: i64, align: i64) -> BumpSlice {
+inline fn bump_offset(b: BumpAllocator&, size: i64, align: i64) -> BumpSlice {
     if b.cap <= 0 || b.offset < 0 || b.offset > b.cap || size <= 0 || align <= 0 || (align & (align - 1)) != 0 {
         return BumpSlice { ok: false, rc: 1, .. };
     }
@@ -37,7 +37,7 @@ fn bump_offset(b: BumpAllocator&, size: i64, align: i64) -> BumpSlice {
     return BumpSlice { ok: true, rc: 0, start: aligned, end: end };
 }
 
-fn reset_bump(b: BumpAllocator&) {
+inline fn reset_bump(b: BumpAllocator&) {
     b.offset = 0;
     b.resets += 1;
 }
